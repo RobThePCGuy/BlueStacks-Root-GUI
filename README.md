@@ -2,34 +2,36 @@
 
 [![GitHub Repo Stars](https://img.shields.io/github/stars/RobThePCGuy/BlueStacks-Root-GUI?style=social)](https://github.com/RobThePCGuy/BlueStacks-Root-GUI)
 [![YouTube Video Views](https://img.shields.io/youtube/views/zpihBs3FtEc?style=social)](https://youtu.be/zpihBs3FtEc)
+[![Latest Release](https://img.shields.io/github/v/release/RobThePCGuy/BlueStacks-Root-GUI)](https://github.com/RobThePCGuy/BlueStacks-Root-GUI/releases/latest)
 [![Last Updated](https://img.shields.io/github/last-commit/RobThePCGuy/BlueStacks-Root-GUI)](https://github.com/RobThePCGuy/BlueStacks-Root-GUI/commits/master)
 
----
+**Root BlueStacks 5 from a simple window.** No command line, no downgrading, no hunting for an old version. Patch the engine once, tick an instance, click **Native Root**, start BlueStacks. Want Magisk with modules instead? Click **Manager Root** and the tool installs Kyubi (an emulator build of Magisk), its app, and one-click ReZygisk and LSPosed.
 
-<img width="714" height="527" alt="BlueStacks Root GUI Dashboard" src="docs/dashboard.png" />
+<p align="center">
+  <img src="docs/screenshots/instances-native-root.png" width="640" alt="The Instances page: two instances listed, Tiramisu64 ticked and showing Native root, with Launch, Restart, Toggle R/W, Disable Native Root and Manager Root buttons" />
+</p>
 
-**A one-click tool to root BlueStacks 5.** It turns root access on and off from a simple window: no command line, no reverse-engineering, no hunting for an old version. Point it at your BlueStacks, click a couple of buttons, done.
-
-Windows is the primary platform. **BlueStacks Air on Apple Silicon Macs is also supported** — see [Option 3](#option-3-macos--bluestacks-air-apple-silicon) and [Rooting BlueStacks Air](#rooting-bluestacks-air-macos). Air needs a different method entirely, because unlike Windows BlueStacks it ships no `su` for the usual config flag to unlock. The Intel (x86) macOS build is **not supported yet**.
+- **Windows:** BlueStacks 5, including the **latest 5.22 builds**. Normal, China and MSI editions.
+- **Mac:** BlueStacks Air on **Apple Silicon**. (The Intel Mac build is not supported; the tool detects it and leaves it alone.)
+- **Everything is reversible.** Every change keeps a backup and has an undo button.
 
 > [!TIP]
-> **The latest BlueStacks now roots, no downgrade required.** BlueStacks 5.22 added a security check that shut rooted instances down with *"Android system doesn't meet security requirements."* This tool patches that check out, so you can root the current build. Confirmed working on **5.22.232.1002 / Android 13**: the latest official build as of July 2026. If someone told you to downgrade to 5.21, you don't have to anymore.
+> **The latest BlueStacks roots. You do not need to downgrade.** BlueStacks 5.22 added a security check that shuts rooted instances down with *"Android system doesn't meet security requirements."* This tool patches that check out. Verified on 5.22.232.1002 (Android 7, 9, 11 and 13). If someone told you to downgrade to 5.21, you don't have to anymore.
 
 ---
 
-## Table of Contents
+## Contents
 
-- [Quick Start](#quick-start)
-- [What You'll See](#what-youll-see)
+- [Quick Start (Windows)](#quick-start-windows)
+- [Which Root Should I Pick?](#which-root-should-i-pick)
+- [Magisk, Modules, ReZygisk and LSPosed](#magisk-modules-rezygisk-and-lsposed)
+- [Guide to Every Page](#guide-to-every-page)
 - [Installation](#installation)
-- [Usage Guide](#usage-guide)
-  - [Rooting the Current BlueStacks (Patch Mode)](#rooting-the-current-bluestacks-patch-mode)
-  - [Magisk Modules, Kitsune Mask & Older Builds](#magisk-modules-kitsune-mask--older-builds)
-  - [Keep Root After Updates](#keep-root-after-updates)
-  - [Rooting BlueStacks Air (macOS)](#rooting-bluestacks-air-macos)
+- [Rooting BlueStacks Air (Mac)](#rooting-bluestacks-air-mac)
+- [Keep Root After BlueStacks Updates](#keep-root-after-bluestacks-updates)
 - [Troubleshooting](#troubleshooting)
+- [Version Compatibility](#version-compatibility)
 - [How It Works](#how-it-works)
-- [Features](#features)
 - [Development](#development)
 - [Contributing](#contributing)
 - [Credits](#credits)
@@ -37,45 +39,185 @@ Windows is the primary platform. **BlueStacks Air on Apple Silicon Macs is also 
 
 ---
 
-## Quick Start
+## Quick Start (Windows)
 
-You don't need to know which BlueStacks version you have; the app detects it and shows you the right buttons. Just run it as administrator and follow along.
+You don't need to know which BlueStacks version you have. The tool detects it and only shows the buttons that apply.
 
-1. **Install BlueStacks and open it once.** Let your instance finish booting, then close it. (The tool can only root an instance that already exists.)
-2. **Download the tool.** Grab the latest `.exe` from **[Releases](https://github.com/RobThePCGuy/BlueStacks-Root-GUI/releases)**.
-3. **Right-click the `.exe` → Run as administrator.** It opens on the **Dashboard** and finds your BlueStacks automatically.
-4. **Patch the engine.** Click the red **"Patch BlueStacks Engine (required for root)"** button and confirm. Let it finish.
-   > Don't see that button? You're on an older build that doesn't need it; skip straight to step 5.
-5. **Turn on root.** Click **Instances** in the left menu, tick the checkbox next to your instance, and click **Toggle Root**. Watch the progress bar at the bottom and wait for it to finish.
-6. **Start BlueStacks.** It boots with no security popup, and your root apps (Root Checker, Kitsune Mask, Magisk) now see root. **Done.**
+**1. Open BlueStacks once, then close it.** Let your instance finish booting the first time. The tool can only root an instance that already exists.
 
-That's the whole thing for most people. Want Magisk with modules and hiding, or you're on an older/MSI build? See the [Usage Guide](#usage-guide) below.
+**2. Download and run the tool.** Grab `BlueStacksRootGUI.exe` from **[Releases](https://github.com/RobThePCGuy/BlueStacks-Root-GUI/releases/latest)**, right-click it, and choose **Run as administrator**. It opens on the Dashboard and finds BlueStacks on its own.
 
-## What You'll See
+**3. Patch the engine (once per install).** Click the red **Patch BlueStacks Engine (required for root)** button and confirm. BlueStacks is closed for you, and the original files are backed up.
 
-The window has five tabs down the left side. You'll only ever need the first two for basic rooting.
+<p align="center">
+  <img src="docs/screenshots/dashboard-unpatched.png" width="420" alt="Dashboard before patching: the install is found and a red Patch BlueStacks Engine button is shown" />
+  &nbsp;
+  <img src="docs/screenshots/dashboard-patched.png" width="420" alt="Dashboard after patching: the button now reads Engine patched (click to Undo) in green" />
+</p>
 
-| Tab | What it's for |
-|-----|---------------|
-| **Dashboard** | Where BlueStacks was found, the engine-patch button, and how many instances are rooted. **Start here.** |
-| **Instances** | Your instances with live **Root**, **R/W** and **Magisk** status, and everything you do to one: Launch, Restart, R/W, and both ways to root. |
-| **Modules** | Push a Magisk module `.zip` into a running instance and flash it for you. Optional. |
-| **Privacy** | Turn BlueStacks' own ads and telemetry off (its config switches, all instances), and optionally block tracker domains inside one instance's guest hosts file. Both reversible. Optional. |
+When it's done, the button turns green and reads **Engine patched (click to Undo)**.
 
-A **light/dark theme** toggle sits in the header, and a **progress bar** along the bottom shows what the tool is doing during any operation.
+> Don't see the red button at all? You're on an older build (before 5.22.150) that doesn't need it. Skip to step 4.
+
+**4. Root your instance.** Click **Instances** on the left, tick the checkbox next to your instance, and click **Native Root**. Watch the bar at the bottom of the window until it says it's done. Don't start BlueStacks while it's working.
+
+The **Root** column for that instance now says **Native**, and the button changes to **Disable Native Root** (click it again any time to undo).
+
+**5. Start BlueStacks.** It boots with no security popup, and root apps and root checkers see root. **Done.**
+
+That's all most people need. If you want Magisk, modules, Zygisk or LSPosed, read on.
+
+> [!TIP]
+> Not sure what a button does? Hover over it for a short explanation, or click **?** in the top right (or press **F1**) for help on the page you're looking at.
+
+## Which Root Should I Pick?
+
+The **Root** box on the Instances page offers two kinds of root. Pick one per instance.
+
+| | **Native Root** | **Manager Root** |
+|---|---|---|
+| What it is | BlueStacks' own built-in `su`, switched on | Kyubi (Magisk for emulators) installed into the system image |
+| Good for | Root apps, root checkers, `adb shell su` | Everything Native does, plus Magisk modules, Zygisk and LSPosed |
+| Manager app | None | The Kyubi app, installed for you |
+| How long it takes | Seconds | A few minutes (it downloads Kyubi and boots the instance once) |
+| Undo | **Disable Native Root** | **Remove Manager Root** |
+
+**Never run both on the same instance.** They fight over `su`. Manager Root switches Native Root off for you when you install it. If the Root column ever reads **Native + Manager**, click **Disable Native Root**.
+
+> [!NOTE]
+> Play Integrity does not pass on any emulator. Google reserves that for its own Google Play Games, so apps that require it won't work here no matter which root or modules you use.
+
+## Magisk, Modules, ReZygisk and LSPosed
+
+<p align="center">
+  <img src="docs/screenshots/instances-manager-root.png" width="640" alt="Instances page with Manager Root installed on Tiramisu64: the Root column reads Manager, Manager app reads yes, and Update, Remove app, ReZygisk and LSPosed buttons are shown" />
+</p>
+
+1. **Patch the engine first** (Quick Start step 3). Manager Root changes the system image, which only boots on a patched engine.
+2. On **Instances**, tick **exactly one** instance and click **Manager Root**, then confirm.
+3. Wait. The tool closes BlueStacks, writes Kyubi into the system image, starts the instance, and installs the Kyubi app over ADB. The bar at the bottom shows each step.
+4. When it finishes, the Root column reads **Manager** and **Manager app** reads **yes**. A second row of buttons appears:
+
+| Button | What it does |
+|---|---|
+| **ReZygisk** | Adds Zygisk, which Zygisk modules need. Install this first. |
+| **LSPosed** | Adds the LSPosed (Xposed) framework. Needs ReZygisk first. |
+| **Update** | Checks for a newer Kyubi and refreshes it. Your app and modules stay. |
+| **Manager app** | Only appears if the Kyubi app is missing. Installs it again. |
+| **Remove app** | Uninstalls the Kyubi app but leaves root in place. |
+
+5. After adding ReZygisk and LSPosed, click **Restart** once so they load.
+
+To install any other module `.zip`, use the [Modules page](#modules).
+
+> [!IMPORTANT]
+> Every instance on the same Android version shares one system image. Manager Root on one Android 13 instance also applies to its Android 13 clones.
+
+For deeper module setups (load order, hiding, specific modules), see the companion guide: **[Root BlueStacks with Kitsune Mask](https://github.com/RobThePCGuy/Root-Bluestacks-with-Kitsune-Mask#magisk-modules--hiding-advanced)**, and ask or share setups in its **[Discussions](https://github.com/RobThePCGuy/Root-Bluestacks-with-Kitsune-Mask/discussions)**.
+
+## Guide to Every Page
+
+The left side of the window has four pages. Across the top: **Toggle theme** switches light and dark, and **?** opens help for the current page. The bar along the bottom shows what the tool is doing during any operation.
+
+### Dashboard
+
+Where BlueStacks was found (edition, version and data folder), the engine patch button, and how many instances are rooted. **Start here.**
+
+The engine button tells you its state:
+
+| Button says | Meaning |
+|---|---|
+| **Patch BlueStacks Engine (required for root)** (red) | Not patched yet. Click it before rooting. |
+| **Engine patched (click to Undo)** (green) | Ready. Clicking restores the original BlueStacks files. |
+| **Engine partially patched (click to finish)** (orange) | Some files were patched and some weren't. Click to finish. |
+| **Engine status unknown** (grey) | The tool doesn't recognize this build and won't touch it. |
+
+If a BlueStacks update quietly replaces the patched files, the Dashboard shows **"A BlueStacks update undid your engine patch"** with a **Re-patch now** button. See [Keep Root After BlueStacks Updates](#keep-root-after-bluestacks-updates) to stop that happening.
+
+### Instances
+
+Every instance, with its state in columns:
+
+| Column | Shows |
+|---|---|
+| **Instance** | The instance's name. Tick the box to act on it. |
+| **Root** | **Off**, **Native**, **Manager**, or **Native + Manager** (a conflict; switch Native off) |
+| **R/W** | **On** if the system disk is writable |
+| **Manager app** | **yes** if the Kyubi app is installed, **missing** if root is in but the app isn't |
+
+Buttons:
+
+- **Launch** starts the ticked instance. **Restart** closes BlueStacks and starts it again. Both need exactly one instance ticked.
+- **Toggle R/W** makes the system disk writable (or read-only again). Some manual changes need it; leave it off otherwise.
+- **Native Root / Manager Root** and the rest are covered in [Which Root Should I Pick?](#which-root-should-i-pick) and [Magisk, Modules, ReZygisk and LSPosed](#magisk-modules-rezygisk-and-lsposed).
+
+Native Root and Toggle R/W work on every ticked instance at once. Everything else works on one at a time. Buttons only appear when they apply, so a fresh instance shows fewer than a rooted one.
+
+If the engine isn't patched yet, a **"Root is locked until the engine is patched"** banner sits at the top with a **Fix it** button that takes you to the Dashboard.
+
+### Modules
+
+<p align="center">
+  <img src="docs/screenshots/modules.png" width="560" alt="Modules page: a running instance is selected, a module zip is chosen, and the Push and flash module button is ready" />
+</p>
+
+Installs a Magisk module `.zip` into a running instance that has Manager Root.
+
+1. Start the instance (Instances, then **Launch**). It appears in the list once it's running.
+2. Select it, click **Browse...**, and choose the module `.zip`.
+3. Click **Push and flash module**, then close and reopen the instance.
+
+This page exists because BlueStacks' own file picker hands Magisk an *"Invalid Uri"* it can't open. If the tool can't reach the instance, it drops the `.zip` in the instance's `Download` folder so you can flash it from the Kyubi app.
+
+### Privacy
+
+<p align="center">
+  <img src="docs/screenshots/privacy.png" width="560" alt="Privacy page: BlueStacks ads and telemetry section with a Turn off ads and telemetry button and a Lock config file checkbox, and an in-guest tracker block section with an instance selected" />
+</p>
+
+Two separate things, both reversible and both optional:
+
+- **BlueStacks ads & telemetry (all instances).** Click **Turn off ads & telemetry** to switch off BlueStacks' own ads, promos and stats uploads. This is what actually stops the ads, because BlueStacks shows them from the Windows side where nothing inside Android can reach. Measured on 5.22.250.1015, the ad and tracker connections went from 40 to 0. Every original setting is recorded, so **Restore BlueStacks defaults** puts them back exactly. BlueStacks sometimes turns a few back on; **Lock config file** prevents that, but also stops BlueStacks saving its own settings, so unlock it before changing anything in BlueStacks.
+- **In-guest tracker block.** Blocks known tracker domains for apps running *inside* Android. Pick an instance and click **Block in-guest trackers**; **Remove block** undoes it. It covers every instance on the same Android version and needs the engine patch.
+
+### Help
+
+<p align="center">
+  <img src="docs/screenshots/help.png" width="420" alt="The help window for the Instances page, explaining the two ways to root" />
+</p>
+
+Click **?** or press **F1** on any page for a short explanation of that page. The help window stays open beside the app and follows you as you switch pages. Its footer shows where the log file is, for when something goes wrong.
 
 ## Installation
 
-### Option 1: Download the Executable (Recommended)
+### Windows (recommended)
 
-1. Download the latest `.exe` from **[Releases](https://github.com/RobThePCGuy/BlueStacks-Root-GUI/releases)**.
-2. Right-click it and choose **"Run as administrator."**
+1. Download `BlueStacksRootGUI.exe` from **[Releases](https://github.com/RobThePCGuy/BlueStacks-Root-GUI/releases/latest)**.
+2. Right-click it and choose **Run as administrator**.
 
-You need **Windows 10 or later** and **administrator rights** (the tool reads the registry, patches files under `Program Files`, and closes BlueStacks). You do **not** need to uninstall or downgrade BlueStacks first: the tool patches whatever current version you have, in place.
+You need **Windows 10 or later** and **administrator rights** (the tool reads the registry, patches files under `Program Files`, and closes BlueStacks). If you forget, it asks for administrator rights itself. You do **not** need to uninstall or downgrade BlueStacks.
 
-### Option 2: Run from Source
+Only one copy of the tool can run at a time. Two copies patching the same files at once could damage them, so a second copy refuses to start.
 
-For developers, or anyone who'd rather run the Python directly. Requires **Python 3.7+**.
+### Mac: BlueStacks Air (Apple Silicon)
+
+> [!IMPORTANT]
+> **Apple Silicon only.** The Intel Mac build of BlueStacks is a different product inside (VirtualBox, VHDX disks, an x86 Android). The tool detects it and refuses to touch it, so trying is safe.
+
+1. Download **`BlueStacksRootGUI-macOS.zip`** from **[Releases](https://github.com/RobThePCGuy/BlueStacks-Root-GUI/releases/latest)**, double-click it, and drag **BlueStacksRootGUI** into **Applications**.
+2. **Open it the first time.** The app isn't notarized by Apple, so macOS refuses it with *"Apple could not verify..."*. Click **Done**, go to **System Settings → Privacy & Security**, scroll to *"BlueStacksRootGUI.app was blocked to protect your Mac"*, and click **Open Anyway**. Once per version.
+3. **Grant App Management when asked.** Rooting writes into `BlueStacks.app`, which macOS only allows for apps you approve. The first time you root, the tool opens **System Settings → Privacy & Security → App Management** for you. Switch **BlueStacksRootGUI** on, choose **Quit & Reopen**, and root again. Redo this after updating the tool, because macOS ties the permission to the exact build.
+
+Nothing else to install. The app carries its own disk tools and uses the `qemu-img` and `adb` inside BlueStacks Air. You won't need your Mac password: App Management is granted to the app itself, and the system image is already writable once it's granted. (For the rare install where it isn't, the tool falls back to a password prompt.)
+
+> [!TIP]
+> Prefer Terminal? `xattr -dr com.apple.quarantine /Applications/BlueStacksRootGUI.app` clears the download flag and the app opens normally.
+
+### Run from source
+
+For developers. Releases are built and tested with **Python 3.12**.
+
+**Windows** (in an administrator terminal):
 
 ```bash
 git clone https://github.com/RobThePCGuy/BlueStacks-Root-GUI.git
@@ -86,35 +228,7 @@ pip install -r requirements.txt
 python main.py
 ```
 
-**Note:** Run your terminal as administrator.
-
-### Building the Executable
-
-```bash
-pip install pyinstaller
-pyinstaller --onefile --windowed --icon="favicon.ico" --add-data "favicon.ico;." --add-data "tools/e2fsprogs;tools/e2fsprogs" --add-data "magisk_assets;magisk_assets" --name BlueStacksRootGUI main.py
-```
-
-Output lands in the `dist/` folder.
-
-> [!NOTE]
-> You normally don't need to build by hand: pushing a version tag (`v*`) triggers the `release.yml` workflow, which builds this exact executable on a Windows runner and publishes it to **[Releases](https://github.com/RobThePCGuy/BlueStacks-Root-GUI/releases)** automatically.
-
-### Option 3: macOS — BlueStacks Air (Apple Silicon)
-
-> [!IMPORTANT]
-> **Apple Silicon only.** This supports **BlueStacks Air** on M-series Macs. The older **Intel (x86) macOS build is not supported yet** — it is a different product inside: VirtualBox-based, with VHDX disks and an x86 Android guest, none of which the Air method fits. The tool detects the player's architecture and refuses an Intel install rather than touching it, so there is no risk in trying.
-
-1. Download **`BlueStacksRootGUI-macOS.zip`** from **[Releases](https://github.com/RobThePCGuy/BlueStacks-Root-GUI/releases)**, double-click it, and drag **BlueStacksRootGUI** into **Applications**.
-2. **Open it the first time.** The app is not notarized by Apple, so macOS refuses it with *"Apple could not verify..."*. Click **Done**, then go to **System Settings → Privacy & Security**, scroll down to *"BlueStacksRootGUI.app was blocked to protect your Mac"*, and click **Open Anyway**. You only do this once per version.
-3. **Grant App Management when asked.** Rooting writes into `BlueStacks.app`, which macOS only allows for apps you approve. The first time you click Root, the tool opens **System Settings → Privacy & Security → App Management** for you. Switch **BlueStacksRootGUI** on and choose **Quit & Reopen**, then click Root again. You redo this after updating the tool, because macOS ties the permission to that exact build.
-
-That is all. Nothing else to install: the app carries its own copy of the disk tools rooting needs, and it uses the `qemu-img` and `adb` that ship inside BlueStacks Air. You do **not** need `sudo`, and you will not see a password prompt. That is not a shortcut: App Management is granted to an *application*, not to a user, so a root helper would **not** inherit it. `Root.qcow2` is already mode `rw-rw-rw-`, so once App Management is granted the plain write goes through. (The tool still falls back to an authorization prompt for installs whose image genuinely is not user-writable.)
-
-> [!TIP]
-> Prefer Terminal to the Privacy & Security dance? `xattr -dr com.apple.quarantine /Applications/BlueStacksRootGUI.app` clears the download flag and the app opens normally.
-
-#### Running from source on macOS
+**Mac:**
 
 ```bash
 git clone https://github.com/RobThePCGuy/BlueStacks-Root-GUI.git
@@ -126,49 +240,58 @@ brew install e2fsprogs        # from source, rooting uses Homebrew's debugfs
 python main.py
 ```
 
-From source, App Management goes to your **terminal** app instead of BlueStacksRootGUI.
+From source on a Mac, App Management goes to your **terminal** app instead of BlueStacksRootGUI.
 
-#### Building the macOS app
+### Building the apps yourself
+
+You normally don't need to: pushing a version tag (`v*`) runs `release.yml`, which builds both apps and attaches them to the release.
+
+Windows:
+
+```bash
+pip install pyinstaller
+pyinstaller --onefile --windowed --icon="favicon.ico" --add-data "favicon.ico;." --add-data "tools/e2fsprogs;tools/e2fsprogs" --add-data "magisk_assets;magisk_assets" --name BlueStacksRootGUI main.py
+```
+
+Mac:
 
 ```bash
 brew install e2fsprogs
 ./tools/build_macos_app.sh
 ```
 
-Output: `dist/BlueStacksRootGUI.app` and `dist/BlueStacksRootGUI-macOS.zip`. The script copies Homebrew's `debugfs`/`e2fsck` and their libraries into the bundle and rewrites them to load from there, so the result runs on a Mac without Homebrew. Pushing a `v*` tag builds this on an Apple Silicon runner and attaches the zip to the release next to the Windows `.exe`.
+Output lands in `dist/`. The Mac script copies Homebrew's `debugfs`/`e2fsck` and their libraries into the bundle, so the result runs on a Mac without Homebrew.
 
-## Usage Guide
+## Rooting BlueStacks Air (Mac)
 
-The [Quick Start](#quick-start) covers the common case. This section has the full detail, plus the paths for Magisk/Kitsune modules and older builds. Launch the GUI **as administrator**: it opens on the **Dashboard**, auto-detects your install, and only shows the engine-patch button when a modern build (5.22.150.1014+) is present.
+Set up the app first ([Mac installation](#mac-bluestacks-air-apple-silicon)). BlueStacks Air must have been opened once so its instance exists.
 
-### Rooting the Current BlueStacks (Patch Mode)
+1. **Close BlueStacks**, then open **BlueStacksRootGUI**. The Dashboard shows `AIR v5.21.x` and your data folder.
+2. Go to **Instances**, tick your instance, and click **Root (all instances)** for a plain `su`, or **Manager Root** for Kyubi with modules.
+3. Wait a couple of minutes. Most of it is unpacking and repacking a 1.7 GB image.
+4. **Start BlueStacks.** Root apps, root checkers and `adb shell su` now see root:
 
-This is the path for current BlueStacks (5.22.150.1014 and newer). You get root for apps without touching `/system` or installing anything inside Android.
+```console
+$ hd-adb shell "su -c id"
+uid=0(root) gid=0(root) groups=0(root),...
+```
 
-1. **Create the instance first**: if this is a brand-new install, open BlueStacks once so it builds and boots your instance, then close it. Root can't be added until the instance's disk exists.
-2. **Patch the engine (once per install)**: on the **Dashboard**, click **"Patch BlueStacks Engine (required for root)"** → **Yes**. All BlueStacks processes are closed first, then the tool patches and backs up the engine files. Until you do this, the **Instances** page shows a *"Patch-mode root is locked"* banner with a **Fix it** shortcut back to the Dashboard.
-3. **Toggle root (per instance)**: go to the **Instances** page, tick the instance, and click **"Toggle Root."** **Watch the progress bar at the bottom**: it walks through *"Part 1/2: enabling root access..."* then *"Part 2/2: patching guest su in Data.vhdx..."* before the button is usable again. Don't launch the instance while that's running; wait for it to finish. If it says `su` isn't there yet, a dialog will tell you to boot the instance once and toggle again.
-4. **Restart the instance**: start it from BlueStacks. It should boot with **no** security/tamper popup, and root-checker apps (or Kitsune Mask / Magisk) will see root.
+With **Manager Root**, BlueStacks restarts and the Kyubi app is installed for you. Then **ReZygisk**, **LSPosed** and **Restart** work as they do on Windows, and the **Modules** page appears for any other module `.zip`. Kyubi replaces the plain `su`; the two can't coexist.
 
-> [!NOTE]
-> If a background BlueStacks auto-update later replaces the patched files, the Dashboard raises an **"auto-update reverted your engine patch"** alert with a **Re-patch now** button. See [Keep Root After Updates](#keep-root-after-updates) to stop it happening again.
+**To undo**, click **Remove Root (all instances)** or **Remove Manager Root**. If that was the only change, the original image is put back byte for byte.
 
-> [!TIP]
-> This gets **apps** working root, enough for most root-requiring apps and root checkers. If you want **Magisk/Kitsune-managed root with modules** (Zygisk via ReZygisk, LSPosed, etc.), that's a separate, more involved setup with real emulator gotchas. It's documented in the companion guide: **[Root BlueStacks with Kitsune Mask → Magisk Modules & Hiding](https://github.com/RobThePCGuy/Root-Bluestacks-with-Kitsune-Mask#magisk-modules--hiding-advanced)**. Note: Play Integrity does not pass on an emulator; Google limits that to its own Google Play Games, so integrity-gated apps won't work here regardless of modules.
+How Air differs from Windows:
 
-### Magisk Modules, Kitsune Mask & Older Builds
+- **Root covers every instance.** All Air instances boot one shared system image, so there's no per-instance root. That's why the button says *all instances*.
+- **A BlueStacks update removes root**, because it replaces that image. The tool notices and stops showing the instance as rooted. Click root again.
+- **No R/W toggle**, because Air has nothing to toggle. The Modules page only appears once Kyubi is installed.
+- **While rooted, `BlueStacks.app`'s Apple signature no longer checks out.** The system image is part of the signed app, so any change to it breaks the seal. BlueStacks still launches and runs normally, because macOS doesn't re-check an app that's already installed and opened. Undoing restores the original image byte for byte, which repairs the signature exactly.
 
-Everything past basic root lives in the companion guide: installing **Kitsune Mask** into `/system`, choosing and flashing **Magisk modules** (ReZygisk, LSPosed, module load order), and rooting **older or MSI builds**. One maintained place beats two half-covered ones.
+Everything the tool puts on disk lives outside the app bundle and is removed when you undo: `Root.qcow2.prepatch.bak` (the original image) and `Root.qcow2.modstate.json` (what's currently applied), in `/Users/Shared/Library/Application Support/BlueStacks/`.
 
-> [!TIP]
-> **➡️ [Root BlueStacks with Kitsune Mask](https://github.com/RobThePCGuy/Root-Bluestacks-with-Kitsune-Mask)**: the full written walkthrough.
-> Stuck, or want to share a setup that works? Ask and help out in **[Discussions](https://github.com/RobThePCGuy/Root-Bluestacks-with-Kitsune-Mask/discussions)** there.
+## Keep Root After BlueStacks Updates
 
-One tool-specific note: this app's **Modules** tab pushes and flashes a module `.zip` into a running, rooted instance for you. Start the instance, open the **Modules** tab, pick it, **Browse...** to the `.zip`, click **Push and flash module**, then reopen the instance. It exists because BlueStacks' own file picker hands Magisk an *"Invalid Uri"* it can't open. (If the ADB root shell isn't reachable, the tool drops the `.zip` in the instance's `Download` folder so you can flash it by hand.)
-
-### Keep Root After Updates
-
-Root sticks across normal restarts, but a background **BlueStacks auto-update can silently replace the patched files and bring the security check back**. If that happens, just click **Re-patch now** on the Dashboard (or re-run "Patch BlueStacks Engine"). To stop it from happening, disable the two update paths (Administrator terminal):
+Root survives normal restarts, but a background **BlueStacks auto-update can replace the patched files and bring the security check back**. If that happens, click **Re-patch now** on the Dashboard. To stop it happening, turn off BlueStacks' two update paths in an administrator terminal:
 
 ```powershell
 sc.exe stop BstHdUpdaterSvc
@@ -177,236 +300,165 @@ schtasks /Change /TN "BlueStacksHelper_nxt" /DISABLE
 ```
 
 > [!WARNING]
-> The scheduled task is the one that matters most. Some builds don't even install the `BstHdUpdaterSvc` service, so the `sc.exe` lines will report *"service does not exist,"* which is fine; they still ship the `BlueStacksHelper_nxt` scheduled task, which can update independently. Disable whichever exist. Setting `bst.auto_update="0"` in `bluestacks.conf` does **not** work; it is silently ignored.
-
-### Rooting BlueStacks Air (macOS)
-
-Set up per [Option 3](#option-3-macos--bluestacks-air-apple-silicon) first. BlueStacks Air must have been opened once, so its instance exists.
-
-1. **Close BlueStacks**, then open **BlueStacksRootGUI**. The Dashboard shows `AIR v5.21.x` and your data directory.
-2. Go to **Instances**, tick your instance, and click **"Root (all instances)"**.
-3. Wait. The pass takes a couple of minutes — most of it is unpacking and repacking a 1.7 GB image.
-4. **Start BlueStacks.** `su` is now at `/system/xbin/su`, on the guest `PATH`, so both `adb shell su` and root-checker apps see it:
-
-```console
-$ hd-adb shell "su -c id"
-uid=0(root) gid=0(root) groups=0(root),...
-```
-
-To undo, click the same button (now **"Remove Root (all instances)"**). It restores the pristine image from the backup the first root made.
-
-#### Kyubi (Manager Root) on Air
-
-For modules, **ReZygisk** and **LSPosed**, click **Manager Root** instead. It installs [Kyubi](https://github.com/RobThePCGuy/Kyubi), the emulator Magisk build this tool uses on Windows too, into the same shared system image. BlueStacks restarts, and the Kyubi app is installed for you. Then **ReZygisk**, **LSPosed** and **Restart** work as they do on Windows, and the **Modules** page appears for any other module `.zip`.
-
-Kyubi replaces the plain `su` (both provide root and would conflict). **Remove Manager Root** takes it out again; if nothing else was changed, the original image is put back byte for byte.
-
-> [!NOTE]
-> On Air the button says *"all instances"* because it means it: every Air instance boots one shared system image, so there is no per-instance root. This also means a BlueStacks update wipes root — it replaces that image. The tool notices and stops reporting the instance as rooted; just click the button again.
-
-> [!TIP]
-> The R/W toggle is hidden on Air: Air has no `.bstk` files to flip. The Modules tab appears once Kyubi is installed.
-
-> [!IMPORTANT]
-> **While rooted, `BlueStacks.app`'s code signature no longer validates.** `Root.qcow2` is a sealed resource of the bundle, so changing it invalidates the seal — `codesign --verify` and `spctl` both start failing. This is unavoidable for any change to the guest system, not something the tool works around. In practice BlueStacks still launches and runs normally, because macOS does not re-run Gatekeeper on an app that is already installed and has been opened.
->
-> Undoing restores the backup **byte for byte**, which repairs the seal exactly. That is why the backup is kept until the last change is undone, and why undo restores it rather than editing the modification back out.
-
-Everything the tool put on disk lives in two places, both outside the bundle and both removed when you undo: `Root.qcow2.prepatch.bak` (the pristine image) and `Root.qcow2.modstate.json` (what is currently applied), in `/Users/Shared/Library/Application Support/BlueStacks/`.
+> The scheduled task matters most. Some builds don't install the `BstHdUpdaterSvc` service at all, so the `sc.exe` lines report *"service does not exist."* That's fine. Disable whichever exist. Setting `bst.auto_update="0"` in `bluestacks.conf` does **not** work; BlueStacks ignores it.
 
 ## Troubleshooting
 
-### Common Issues
+When something fails, the bar at the bottom of the window shows the error, and a full log is written to `%TEMP%\BlueStacksRootGUI.log` (the **?** help window shows the exact path). Attach that log when [opening an issue](https://github.com/RobThePCGuy/BlueStacks-Root-GUI/issues).
 
-**No instances listed / "Path Not Found"**
-- Run the GUI as **Administrator**
-- Verify registry keys exist: `HKLM\SOFTWARE\BlueStacks_nxt` (Normal), `HKLM\SOFTWARE\BlueStacks_nxt_cn` (China), or `HKLM\SOFTWARE\BlueStacks_msi5` (MSI)
-- As a last resort, start fresh: run BlueStacks' official **[BSTCleaner](https://support.bluestacks.com/hc/en-us/articles/360057724751)** to remove everything, then reinstall
+**No instances listed / "No BlueStacks installations found"**
+- Make sure the tool is running as administrator.
+- Open BlueStacks once so the instance exists, then reopen the tool.
+- Check the registry key for your edition exists: `HKLM\SOFTWARE\BlueStacks_nxt` (Normal), `HKLM\SOFTWARE\BlueStacks_nxt_cn` (China), or `HKLM\SOFTWARE\BlueStacks_msi5` (MSI).
+- Last resort: run BlueStacks' official **[BSTCleaner](https://support.bluestacks.com/hc/en-us/articles/360057724751)** and reinstall.
+
+**"Root is locked until the engine is patched"**
+- Click **Fix it** (or go to the Dashboard) and patch the engine first.
+
+**Native Root says `su` isn't in the instance yet**
+- A brand-new instance only gets its `su` after its first boot. Start it once, close it, and click Native Root again.
+
+**The Root column says "Native + Manager"**
+- Both roots are on and will fight. Tick the instance and click **Disable Native Root**.
+
+**"Manager app" says missing, or Manager Root finished but the Kyubi app isn't there**
+- The instance probably didn't finish booting in time. Start it, wait until Android is up, then click **Manager app**.
+
+**Root worked, then stopped**
+- BlueStacks probably updated and undid the engine patch. Click **Re-patch now** on the Dashboard, then follow [Keep Root After BlueStacks Updates](#keep-root-after-bluestacks-updates).
 
 **"Permission denied" while patching `HD-MultiInstanceManager.exe`**
-- This means the Multi-Instance Manager window was open, locking the file. The tool now closes it automatically before patching; make sure you're on the latest version, then re-run "Patch BlueStacks Engine."
+- The Multi-Instance Manager window was open and locking the file. Current versions close it automatically; update the tool and patch again.
 
-**"Toggle Root" says `su` isn't in `Data.vhdx` yet**
-- The guest `su` only materializes after the instance's first boot. Start the instance once, shut it down, and toggle root again.
+**Installing a module in Kyubi fails with "Invalid Uri"**
+- Use the tool's [Modules page](#modules) instead of BlueStacks' file picker.
 
-**Root worked, then stopped after a while**
-- BlueStacks likely auto-updated and reverted the patch. Click **Re-patch now** on the Dashboard, then follow [Keep Root After Updates](#keep-root-after-updates).
+**R/W doesn't stick**
+- Make sure every BlueStacks process is closed (check Task Manager for leftovers), then toggle again.
 
-**R/W toggle doesn't persist**
-- Ensure BlueStacks processes were fully terminated (kill leftovers in Task Manager if needed)
+**BlueStacks won't launch after patching on a work or school PC**
+- Patching `HD-Player.exe` breaks its digital signature. PCs that enforce **Windows Defender Application Control** or strict **AppLocker** rules may then block it. Home PCs aren't affected. Click **Engine patched (click to Undo)** to restore the signed original, or use a PC without those policies.
 
-**Installing a module fails with "Invalid Uri"**
-- Don't use BlueStacks' own file picker; use the app's **Modules** tab instead (see [Magisk Modules, Kitsune Mask & Older Builds](#magisk-modules-kitsune-mask--older-builds)). Deeper Kitsune/module help lives in the [companion guide's Discussions](https://github.com/RobThePCGuy/Root-Bluestacks-with-Kitsune-Mask/discussions).
+## Version Compatibility
 
-**Toggle operation errors**
-- Check the progress bar/status text at the bottom of the window for the error message
-- A full log is written to `%TEMP%\BlueStacksRootGUI.log`, helpful when reporting an issue
+**Windows:**
 
-**BlueStacks won't launch after patching (locked-down / corporate PCs)**
-- Patching `HD-Player.exe` invalidates its digital signature. Machines that enforce **Windows Defender Application Control (WDAC)** or strict **AppLocker** publisher rules may then block the patched binary from running. This does not affect normal home PCs.
-- If you're on a managed machine and BlueStacks silently fails to start after patching, use **"Undo Engine Patch"** to restore the signed original, or run on a machine without those policies.
-
-### Version Compatibility
-
-| BlueStacks Version | Root Working? | Method |
-|-------------------|---------------|--------|
+| BlueStacks version | Works? | Method |
+|---|---|---|
 | 5.20.x to 5.21.x | Yes | Classic `enable_root_access` rooting |
-| 5.22.x (pre-5.22.150.1014) | Yes | Classic rooting + engine integrity patch to clear the security popup |
-| 5.22.150.1014+ | Yes | Patch mode: engine patch + `Data.vhdx` guest-`su` patch |
+| 5.22.x before 5.22.150.1014 | Yes | Classic rooting plus the engine patch to clear the security popup |
+| 5.22.150.1014 and newer | Yes | Patch mode: engine patch plus the guest `su` patch |
 
-**macOS:**
-
-| BlueStacks | Root Working? | Method |
-|-----------|---------------|--------|
-| **Air** (Apple Silicon, arm64) | Yes | Inject `su`, or Kyubi (Manager Root), into the shared `Root.qcow2` — Air ships no `su` |
-| **Intel / x86 macOS build** | **Not yet** | Different product: VirtualBox + VHDX + x86 guest. Detected and skipped, never modified. |
-
-**Verified rooted**: every instance reports `uid=0` after toggling root:
+Verified rooted (every instance reports `uid=0`):
 
 | Edition | Registry key | Version | Mode | Android versions verified |
-|---------|--------------|---------|------|---------------------------|
+|---|---|---|---|---|
 | Normal | `BlueStacks_nxt` | 5.22.232.1002 | patch | 7 (32/64-bit), 9, 11, 13 |
 | China | `BlueStacks_nxt_cn` | 5.22.170.6509 | patch | 7 (32/64-bit), 9, 11, 13 |
 | MSI | `BlueStacks_msi5` | 5.22.75.6322 | classic | 7 (32/64-bit), 9, 11, 13 |
 
-> **Note:** On classic / MSI builds the guest `su` is exposed at `/system/xbin/bstk/su`; on patch-mode builds `su` is on the `PATH` directly. `bst.feature.rooting` resets to `0` on launch, but root stays live via the per-instance `enable_root_access` flag.
+**Mac:**
+
+| BlueStacks | Works? | Method |
+|---|---|---|
+| **Air** (Apple Silicon) | Yes | Adds `su`, or Kyubi (Manager Root), to the shared system image |
+| **Intel Mac build** | Not yet | Different product inside. Detected and skipped, never modified. |
 
 <details>
-<summary><b>Background: the 5.22 "security" popup</b></summary>
+<summary><b>Background: the 5.22 "security requirements" popup</b></summary>
 
-**Issue:** BlueStacks 5.22+ (October 2025) shows *"Android system doesn't meet security requirements"* and shuts the instance down when root/R/W is enabled.
+**Issue:** BlueStacks 5.22+ (October 2025) shows *"Android system doesn't meet security requirements"* and shuts the instance down when root or R/W is on.
 
 **Cause:** Google replaced SafetyNet with the Play Integrity API in January 2025. BlueStacks 5.22 added a disk-integrity check that detects the modified system and refuses to boot it.
 
-**Fix:** This tool's engine patch disables that check, so downgrading to 5.21 is no longer required. Downgrade instructions are kept below only for reference.
+**Fix:** The engine patch disables that check, so downgrading to 5.21 is no longer needed. The old downgrade steps are kept below for reference only.
+
+**History:** [Issue #11](https://github.com/RobThePCGuy/Root-Bluestacks-with-Kitsune-Mask/issues/11) on the companion guide.
 
 </details>
 
 <a id="how-to-downgrade-to-521-legacy"></a>
 <details>
-<summary><b>How to Downgrade to 5.21 (legacy)</b></summary>
+<summary><b>How to downgrade to 5.21 (legacy, not needed)</b></summary>
 
-You should not need this anymore; it's kept for reference only.
-
-1. **Backup your data** - Export important app data/saves
-
-2. **Complete uninstall**
-   - Download **[BSTCleaner](https://support.bluestacks.com/hc/en-us/articles/360057724751)**
-   - Run to remove all BlueStacks files
-
-3. **Install BlueStacks 5.21**
-   - Download from **[Uptodown Archive](https://bluestacks-app-player.en.uptodown.com/windows/versions)**
-   - Look for version **5.21.x.xxxx** (January 2025)
-
-4. **Disable auto-updates** - see [Keep Root After Updates](#keep-root-after-updates)
-
-5. **Apply rooting guide** - follow the classic-build steps above
+1. Back up your app data and saves.
+2. Remove BlueStacks completely with **[BSTCleaner](https://support.bluestacks.com/hc/en-us/articles/360057724751)**.
+3. Install a **5.21.x** build (January 2025) from the **[Uptodown archive](https://bluestacks-app-player.en.uptodown.com/windows/versions)**.
+4. Turn off auto-updates: see [Keep Root After BlueStacks Updates](#keep-root-after-bluestacks-updates).
+5. Root it with this tool as usual.
 
 </details>
 
-**Tracking:** See [Issue #11](https://github.com/RobThePCGuy/Root-Bluestacks-with-Kitsune-Mask/issues/11) for history and discussion.
-
 ## How It Works
 
-*(For the curious. None of this is needed to use the tool.)*
+*For the curious. None of this is needed to use the tool.*
 
-BlueStacks changed how it locks down root across versions, so the tool uses two approaches and chooses automatically based on the detected version.
+BlueStacks changed how it locks down root across versions, so the tool uses different methods and picks one automatically from the detected version.
 
-**Classic builds (5.22.130 and older, and MSI):** root is the original flag-based method. Setting `bst.instance.<name>.enable_root_access=1` exposes the guest `su`. On some builds `su` only lives at `/system/xbin/bstk/su` (not on the app `PATH`), so root-checker *apps* report "not rooted" even though a shell gets `uid=0`; the tool adds a `/system/xbin/su` symlink offline so apps see it too.
+**Classic builds (5.22.130 and older, and MSI).** Setting `bst.instance.<name>.enable_root_access=1` exposes BlueStacks' own guest `su`. On some builds that `su` only lives at `/system/xbin/bstk/su`, off the app `PATH`, so root-checker apps say "not rooted" even though a shell gets `uid=0`. The tool adds a `/system/xbin/su` link offline so apps see it too.
 
-**Patch-mode builds (5.22.150.1014+):** BlueStacks added two locks. First, `HD-Player.exe` runs a disk-integrity check on boot and force-closes a modified instance with the *"illegally tampered"* popup. Second, the guest `su` was rewritten to grant root only to a signed whitelist. The tool defeats both:
+**Patch-mode builds (5.22.150.1014 and newer).** BlueStacks added two locks. `HD-Player.exe` runs a disk-integrity check at boot and force-closes a modified instance, and the guest `su` was rewritten to grant root only to a signed whitelist. The tool defeats both:
 
-1. **Engine patch** - flips `_isDiskVerificationRequired()` in `HD-Player.exe` to return 0, which disables the integrity shutdown **and** turns on Developer Mode. It also NOPs the routine in `HD-MultiInstanceManager.exe` that resets `enable_root_access` to 0.
-2. **Guest-`su` patch** - opens the instance's `Data.vhdx` directly (no running instance, no ADB), finds every guest `su`, and flips its `isDeveloperMode()` gate to always-grant so root works for **every app**.
+1. **Engine patch.** Flips `_isDiskVerificationRequired()` in `HD-Player.exe` to return 0, which disables the integrity shutdown and turns on Developer Mode. It also disables the routine in `HD-MultiInstanceManager.exe` that resets `enable_root_access` to 0.
+2. **Guest `su` patch.** Opens the instance's `Data.vhdx` directly (no running instance, no ADB), finds every guest `su`, and flips its `isDeveloperMode()` gate so root works for every app.
 
-Both patches are located by byte signature rather than hard-coded offsets, so they survive minor version rebuilds, and both are fully reversible.
+Both patches find their targets by byte pattern rather than fixed offsets, so they survive minor BlueStacks rebuilds. Every binary patch keeps a `.prepatch.bak` backup, and every `su` patch records the original bytes, so undo restores the originals exactly.
 
-> [!NOTE]
-> The patch-mode method, the `HD-Player.exe` / `HD-MultiInstanceManager.exe` engine patch **and** the offline `Data.vhdx` guest-`su` patch that root the latest BlueStacks, was contributed by **[@AndnixSH](https://github.com/AndnixSH)** in [PR #27](https://github.com/RobThePCGuy/BlueStacks-Root-GUI/pull/27). See [Credits](#credits).
+**Manager Root (Windows).** Installs Kyubi into the instance's system image while it's shut down, using bundled `debugfs`, then boots the instance and installs the Kyubi app over BlueStacks' own ADB. Kyubi is downloaded from its latest release and hash-checked; ReZygisk and LSPosed are pinned versions, also hash-checked.
 
-**BlueStacks Air (macOS, Apple Silicon):** a third method, because neither of the above applies. Air is a different product — a QEMU/`libqvirt` VM running an **arm64** Android 13 guest, with its config at `/Users/Shared/Library/Application Support/BlueStacks/`. (The Intel/x86 macOS build is a *fourth* product — VirtualBox with VHDX disks — and is not supported; detection checks the player's Mach-O architecture and skips it.)
+**BlueStacks Air (Mac).** Air is a different product: a QEMU virtual machine running an arm64 Android 13, and it ships **no `su` at all**. Windows BlueStacks includes a `su` that `enable_root_access` merely unlocks; Air has nothing to unlock, so setting those flags does nothing. The tool adds one instead:
 
-The important difference is that **Air ships no `su` at all.** Windows BlueStacks includes a guest `su` that `enable_root_access` merely *unlocks*, which is why flipping that flag roots it. Air's image has no `su`, no SuperSU and no Magisk anywhere in `/system` or its ramdisk — its init even tries to `import /init.superuser.rc` and logs that the file does not exist. The `enable_root_access` key still exists in Air's `bluestacks.conf`, and the player still resets `bst.feature.rooting` to `0` on every launch, but nothing reads them. **Setting those flags on Air does nothing.**
+1. Backs up `BlueStacks.app/Contents/img/Root.qcow2` outside the bundle, then converts it to raw with BlueStacks' own `qemu-img`.
+2. Writes a 223-byte statically linked arm64 `su` into the guest filesystem with `debugfs`, owned by root with mode `06755`. SELinux is disabled on Air, so a classic setuid binary is enough. The binary is generated by the tool, not downloaded (see `macos_su.py`, which includes its full assembly listing).
+3. Checks the filesystem, repacks to qcow2, and writes it back.
 
-So the tool *adds* an `su`:
-
-1. Converts `BlueStacks.app/Contents/img/Root.qcow2` to raw with BlueStacks' own bundled `qemu-img`, after backing it up outside the bundle.
-2. Writes a 223-byte statically-linked aarch64 `su` into the guest ext4 with `debugfs`, owned by root with mode `06755`. SELinux is **disabled** on Air, so a classic setuid binary is sufficient — no policy patching. The binary is generated, not downloaded or vendored (see `macos_su.py`, which includes its full assembly listing).
-3. Runs `e2fsck`, repacks to qcow2, and writes it back with one authorization prompt.
-
-Two consequences worth knowing:
-
-- **Root is install-wide, not per-instance.** Every Air instance boots that one shared image; there is no per-instance system image, so rooting covers all of them at once.
-- **A BlueStacks update removes root**, because it replaces that image. The tool fingerprints the image and reports "not rooted" once it changes, rather than claiming root you no longer have.
-
-Undo restores the pristine backup, so nothing about the change is one-way.
-
-## Features
-
-- **Nav-Rail Layout**: A left navigation rail splits the app into four pages: **Dashboard** (install paths, engine-patch state, rooted-instance count), **Instances** (every per-instance action: Launch/Restart, R/W, and both root methods), **Modules** (push and flash a Magisk module), and **Privacy** (turn BlueStacks' own ads/telemetry off, plus an in-guest tracker block). A light/dark theme toggle sits in the header
-- **Ad and Telemetry Removal**: Turns off BlueStacks' own advertising, promo, and stats-upload switches in `bluestacks.conf`. This is the part that actually stops the ads: they are served by `HD-Player.exe` on Windows, so nothing changed inside Android can reach them. Measured on 5.22.250.1015, the player's ad and tracker endpoints went from 40 to 0. The switches are found by pattern rather than a fixed list, so an update that renames or adds one is still covered; every original value is recorded for an exact restore, and an optional read-only pin stops BlueStacks turning the stats beacons back on. Reversible in one click
-- **Auto-Detection**: Discovers BlueStacks installation paths via the Windows Registry (Normal, China, and MSI editions) and picks the right rooting method per version automatically
-- **Instance Listing**: Lists every instance by its display name with live Root and R/W status (root shows a green highlight when on), including newer instances that use a single `Data.vhdx` layout (created or cloned), alongside the classic `fastboot.vdi`/`Root.vhd` ones
-- **Engine-Patch Status**: The Dashboard's engine button reads its own state at a glance: *"Patch BlueStacks Engine (required for root),"* *"Engine patched (click to Undo),"* or *"Engine partially patched (click to finish)."* It's per-install and applies to every instance
-- **Patch-Gating Banner**: On patch-mode builds, the Instances page shows a banner while the engine is unpatched (*"Patch-mode root is locked…"*) with a **Fix it** button that jumps straight to the Dashboard, so you can't try to root an instance before the engine is ready
-- **Update-Revert Alert**: If a background auto-update silently replaces the patched files, the Dashboard raises an alert with a one-click **Re-patch now** button
-- **Root Toggle**: Enables root the right way for your build: the `enable_root_access` / `bst.feature.rooting` flags on classic builds, plus an offline guest-`su` patch on 5.22.150.1014+. Prompts you to boot a fresh instance once if its `su` isn't generated yet
-- **Engine Patch (5.22+)**: Patches `HD-Player.exe` to disable the *"doesn't meet security"* integrity shutdown, and `HD-MultiInstanceManager.exe` so root isn't reset back off when you edit instances
-- **Read/Write Toggle**: Switches disk files (`fastboot.vdi`, `Root.vhd`) between `Normal` and `Readonly`
-- **Push and Flash Module**: The Modules page pushes a module `.zip` into a running instance and flashes it directly over BlueStacks' bundled ADB (`magisk --install-module`), so you skip BlueStacks' file dialog entirely (it hands Magisk an *"Invalid Uri"* it can't open). Just close and reopen the instance afterwards to activate it
-- **Reversible**: Every binary patch backs up to a `.prepatch.bak`; every guest-`su` patch records the original bytes. "Undo Engine Patch" and toggling root off restore the originals
-- **Process Handling**: Closes all BlueStacks processes (player, services, and the Multi-Instance Manager) before applying changes
-- **Responsive UI**: Long operations run on background threads (`QThread`) so the window never freezes, and a docked progress bar reports real step-by-step percentages
+The tool also fingerprints the image, so after a BlueStacks update replaces it, the tool reports "not rooted" instead of claiming root you no longer have.
 
 ## Development
 
-### Project Structure
+### Project structure
 
-- `main.py`: Application entry point and controller; wires the UI to the handlers and owns the background-thread orchestration
-- `views/`: PyQt5 UI package (nav-rail layout)
-  - `main_window.py`: Main window; nav rail, page stack, worker threads, docked progress bar
-  - `nav_rail.py`: Left navigation rail (Dashboard / Instances / Modules / Privacy)
-  - `dashboard_page.py`: Install paths, engine-patch button, update-revert alert, rooted-count stat
-  - `instances_page.py`: Instance grid with Root/R-W/Magisk state, Launch/Restart, and both root methods in one Root group
-  - `modules_page.py`: Pick a running instance, pick a module `.zip`, push and flash
-  - `privacy_page.py`: Turn BlueStacks' own ads/telemetry off (global config switches), plus the per-instance in-guest tracker block
-  - `progress.py`: Docked status/progress indicator with step percentages
-  - `theme.py`: Light/dark QSS themes and persistence
-  - `engine_rules.py`: Qt-free decision logic for patch-gating and update-revert detection (unit-testable without a `QApplication`)
-- `config_handler.py`: Reads/writes `bluestacks.conf`
-- `instance_handler.py`: Modifies `.bstk` files, handles processes
-- `registry_handler.py`: The single detection entry point. Reads BlueStacks paths and versions from the Windows Registry, and delegates to `macos_locator.py` on macOS
-- `constants.py`: Shared constants (keys, filenames, modes, process list, patch-mode version cutoff, `APP_VERSION`)
-- `admin.py`: UAC elevation helpers (relaunch as administrator, network-drive-safe); a no-op on macOS, which elevates per-operation instead
-- `platform_support.py`: Platform flags, and the `osascript` administrator prompt macOS uses for the one privileged step
-- `macos_locator.py`: Finds a BlueStacks Air install (app bundle, shared data dir, instances) and reports it in `registry_handler`'s shape. Reads the player's Mach-O architecture and fails closed on anything that isn't Apple Silicon, so an Intel install is never mistaken for Air
-- `macos_root.py`: Roots BlueStacks Air by injecting `su` into the shared `Root.qcow2` via bundled `qemu-img` + Homebrew `debugfs`, with a backup outside the bundle and an image fingerprint so a BlueStacks update can't leave a stale "rooted" claim
-- `macos_su.py`: Builds the 223-byte statically-linked aarch64 `su` that gets injected; full assembly listing in the module docstring
-- `macos_kyubi.py`: Installs Kyubi (Manager Root) into the Air system image: the arm64 Magisk binaries, a boot hook that uses `/debug_ramdisk` (Air has no `/sbin`), and a script the guest runs at boot to copy the binaries into `/data/adb/magisk`, so no per-instance disk is edited
-- `adb_handler.py`: Pushes/flashes a module `.zip`, and installs/removes the Magisk manager app, over BlueStacks' bundled ADB
-- `integrity_patch.py` / `root_persistence.py`: Engine patches (5.22+ integrity bypass, keep root enabled) with `.prepatch.bak` backups
-- `su_patch.py` / `su_patch_offline.py`: Patch-mode app root; flips the guest `su` `isDeveloperMode` gate inside `Data.vhdx` (bundled VHD/VHDX + ext4 reader, no ADB required)
-- `ext4_symlink.py`: Classic/MSI app root; adds `/system/xbin/su` in `Root.vhd` via bundled `debugfs` (`tools/e2fsprogs/`)
-- `magisk_system.py`: Offline Magisk-to-system install; stages the DATABIN into `Data.vhdx` and the `/system` footprint into `Root.vhd`, all via bundled `debugfs`
-- `magisk_payload.py`: Downloads and hash-verifies the latest Kyubi (Magisk) release APK, and extracts the native tools/assets `magisk_system.py` needs
-- `rezygisk_payload.py`: Downloads and hash-verifies the pinned ReZygisk module (standalone Zygisk for the emulator)
-- `lsposed_payload.py`: Downloads and hash-verifies the pinned LSPosed (Zygisk) module
-- `ad_settings.py`: Turns BlueStacks' own ad/promo/stats switches off in the global `bluestacks.conf`. Discovers them by pattern so a version update can't silently outdate the list, records originals for an exact restore, and can pin the file read-only
-- `telemetry_block.py`: Null-routes tracker domains in an instance's guest hosts file, offline via `Root.vhd`. Reaches apps inside the emulator only: BlueStacks' own ads are host-side, so `ad_settings.py` handles those
-- `magisk_assets/`: Version-pinned system-install assets (`config`, `bootanim.rc`, `bootanim.rc.gz`) bundled for the Magisk system-mode install
+- `main.py`: entry point. Elevation, single-instance lock, logging, theme, window.
+- `views/`: the PyQt5 interface
+  - `main_window.py`: the window, page stack, background workers, progress bar
+  - `nav_rail.py`: the left-side page list (Dashboard / Instances / Modules / Privacy)
+  - `dashboard_page.py`, `instances_page.py`, `modules_page.py`, `privacy_page.py`: the four pages
+  - `magisk_controller.py`, `privacy_controller.py`: the actions behind the Manager Root and Privacy buttons
+  - `help.py`: the **?** help text, per page, for Windows and Air
+  - `progress.py`: the progress bar and step percentages
+  - `theme.py`: light and dark themes
+  - `engine_rules.py`: patch-gating and update-revert logic, testable without Qt
+- `registry_handler.py`: the single detection entry point. Reads BlueStacks from the Windows registry, and delegates to `macos_locator.py` on Mac.
+- `config_handler.py`: reads and writes `bluestacks.conf`
+- `instance_handler.py`: `.bstk` files, launching, closing BlueStacks processes
+- `constants.py`: shared constants, including `APP_VERSION`
+- `admin.py`, `platform_support.py`, `win_retry.py`: elevation and platform helpers
+- `integrity_patch.py`, `root_persistence.py`: the engine patches, with `.prepatch.bak` backups
+- `su_patch.py`, `su_patch_offline.py`: the patch-mode guest `su` patch inside `Data.vhdx`
+- `ext4_symlink.py`: the classic/MSI `/system/xbin/su` link via bundled `debugfs` (`tools/e2fsprogs/`)
+- `magisk_system.py`, `magisk_payload.py`: Manager Root. Downloads and verifies Kyubi, installs it offline.
+- `rezygisk_payload.py`, `lsposed_payload.py`: pinned, hash-verified module downloads
+- `adb_handler.py`: module flashing and Kyubi app install over BlueStacks' ADB
+- `ad_settings.py`: BlueStacks' own ad and telemetry switches, found by pattern, restorable exactly
+- `telemetry_block.py`: the in-guest tracker block via the guest hosts file
+- `macos_locator.py`, `macos_root.py`, `macos_su.py`, `macos_kyubi.py`, `macos_hosts.py`: BlueStacks Air detection, root, generated `su`, Kyubi, and tracker block
+- `magisk_assets/`: version-pinned files the Kyubi system install needs
 
 ### Dependencies
 
-See `requirements.txt`. Key dependencies:
-- PyQt5
-- pywin32 (Windows only — marked with an environment marker so `pip install` works on macOS)
-- psutil
+`requirements.txt`: PyQt5, psutil, and pywin32 (Windows only). On Mac from source, install e2fsprogs with Homebrew; the packaged apps bundle their own.
 
-On macOS, running from source needs **e2fsprogs** (`brew install e2fsprogs`) for `debugfs`/`e2fsck`; the packaged macOS app bundles its own (see `tools/build_macos_app.sh`), as the Windows build does in `tools/e2fsprogs/`. `qemu-img` and `adb` come from the BlueStacks Air bundle itself, so there is nothing to install for those.
+### Updating the screenshots
 
-### Running Tests
+The README screenshots are generated, not taken by hand. After changing the interface, run this on Windows and commit what changes in `docs/screenshots/`:
 
-The suite uses `pytest` with `pytest-qt` (for the Qt view tests):
+```bash
+python tools/readme_screenshots.py
+```
+
+It builds the real window and feeds it a sample install, so it needs no BlueStacks.
+
+### Running tests
 
 ```bash
 pip install -r requirements-dev.txt
@@ -417,27 +469,28 @@ pytest
 
 Contributions are welcome. Please:
 
-- Maintain existing code style and structure
-- Use the `logging` module for debugging output
-- Add/update docstrings for new or modified code
-- Use background threads for blocking operations to keep the UI responsive
-- Update `constants.py` for new configurable values
-- Submit pull requests with clear descriptions
-- Open an issue to discuss significant changes before implementing
+- Open an issue to discuss bigger changes before building them.
+- Keep the existing code style and structure.
+- Use the `logging` module, not prints.
+- Run blocking work on a background thread so the window never freezes.
+- Put new configurable values in `constants.py`.
+- If you change what a button does, update its tooltip, the `?` help in `views/help.py`, this README, and the screenshots (`python tools/readme_screenshots.py`).
 
 ## Credits
 
-- **Rooting the latest BlueStacks (patch mode):** the engine patch (`HD-Player.exe` + `HD-MultiInstanceManager.exe`) and the offline `Data.vhdx` guest-`su` patch that defeat the 5.22.150.1014+ integrity check were contributed by **[@AndnixSH](https://github.com/AndnixSH)** in [PR #27](https://github.com/RobThePCGuy/BlueStacks-Root-GUI/pull/27). This tool automates that method; without it there'd be no root on current builds without downgrading.
-- **Maintainer:** [@RobThePCGuy](https://github.com/RobThePCGuy): original GUI, the classic flag-based rooting, and the hardening around the patch-mode method (auto-kill Multi-Instance Manager, restore brick-guard, binary-provenance audit).
+- **[@AndnixSH](https://github.com/AndnixSH):** the patch-mode method that roots the latest BlueStacks (the `HD-Player.exe` and `HD-MultiInstanceManager.exe` engine patch and the offline `Data.vhdx` guest `su` patch) in [PR #27](https://github.com/RobThePCGuy/BlueStacks-Root-GUI/pull/27), and **BlueStacks Air support** on Apple Silicon Macs in [PR #68](https://github.com/RobThePCGuy/BlueStacks-Root-GUI/pull/68). Without them there would be no root on current BlueStacks without downgrading, and no Mac support at all.
+- **[Kyubi](https://github.com/RobThePCGuy/Kyubi):** the Magisk build Manager Root installs, based on [Magisk](https://github.com/topjohnwu/Magisk) by topjohnwu via the Magisk Delta / Kitsune lineage.
+- **[@MarkJanzenB](https://github.com/MarkJanzenB):** fixed R/W toggling for instances other than the default in [PR #4](https://github.com/RobThePCGuy/BlueStacks-Root-GUI/pull/4).
+- **Maintainer: [@RobThePCGuy](https://github.com/RobThePCGuy):** the original GUI, classic rooting, Manager Root, Kyubi on Air, Privacy, and the hardening around the patch-mode method.
 
 ## License
 
 Copyright (C) 2026 Rob Adams Jr ([RobThePCGuy](https://github.com/RobThePCGuy))
 
-This program is free software: you can redistribute it and/or modify it under the terms of the **GNU General Public License v3.0** as published by the Free Software Foundation. It is distributed in the hope that it will be useful, but **WITHOUT ANY WARRANTY**: without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See [LICENSE](LICENSE) for the full text.
+This program is free software: you can redistribute it and/or modify it under the terms of the **GNU General Public License v3.0** as published by the Free Software Foundation. It is distributed in the hope that it will be useful, but **WITHOUT ANY WARRANTY**, without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See [LICENSE](LICENSE) for the full text.
 
-In short: you're free to use, study, share, and modify it, but anything you redistribute has to stay open under GPLv3 and keep this attribution. Bundled third-party tools (e.g. `tools/e2fsprogs/`) keep their own upstream licenses; see that directory for details.
+In short: you're free to use, study, share and modify it, but anything you redistribute has to stay open under GPLv3 and keep this attribution. Bundled third-party tools (such as `tools/e2fsprogs/`) keep their own licenses; see that folder for details.
 
 ---
 
-**Related Project:** [Root BlueStacks with Kitsune Mask](https://github.com/RobThePCGuy/Root-Bluestacks-with-Kitsune-Mask/): the full Kitsune Mask, Magisk modules, and hiding guide, plus [Discussions](https://github.com/RobThePCGuy/Root-Bluestacks-with-Kitsune-Mask/discussions) for help and sharing setups.
+**Related project:** [Root BlueStacks with Kitsune Mask](https://github.com/RobThePCGuy/Root-Bluestacks-with-Kitsune-Mask/), the full Kitsune Mask, Magisk modules and hiding guide, with [Discussions](https://github.com/RobThePCGuy/Root-Bluestacks-with-Kitsune-Mask/discussions) for help and sharing setups.
