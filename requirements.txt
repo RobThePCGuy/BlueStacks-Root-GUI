@@ -1,4 +1,4 @@
-PyQt5 >= 5.15.11
+PyQt5 >= 5.15.12
 # Windows-only: the single-instance mutex in main.py and nothing else. Marked
 # so `pip install -r requirements.txt` works on macOS, where BlueStacks Air is
 # supported (see macos_root) and pywin32 has no wheel.
